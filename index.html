@@ -61,28 +61,28 @@
     <section class="directory section-wrap">
       <div class="section-heading"><div><span class="section-kicker">START YOUR SEARCH</span><h2>Explore programme profiles</h2><p>Get familiar with established funding programmes and visit their official websites for current application information.</p></div><span class="pill">Nigeria first · Africa next</span></div>
       <div class="cards" id="opportunityList">
-        <article class="opportunity-card" data-name="NNPC TotalEnergies National Merit Scholarship Scheme" data-level="Undergraduate" data-type="Scholarship" data-tags="Nigeria first year second year undergraduate merit">
+        <article class="opportunity-card" data-name="NNPC TotalEnergies National Merit Scholarship Scheme" data-level="Undergraduate" data-destinations="Nigeria" data-type="Scholarship" data-tags="Nigeria first year second year undergraduate merit">
           <div class="card-top"><span class="category">NIGERIA · SCHOLARSHIP</span><button class="bookmark save-button" type="button" data-save aria-label="Save scholarship" title="Save scholarship">☆</button></div>
           <div class="provider-icon gold">T</div><h3>NNPC / TotalEnergies National Merit Scholarship</h3><p class="card-desc">Annual scholarship grant for eligible first-year and second-year full-time Nigerian undergraduates.</p>
           <div class="meta"><span>Undergraduate</span><span>Nigeria</span></div>
           <button class="details-button" type="button" data-details>View eligibility & details →</button>
           <div class="card-bottom"><span class="status status-open">Open · Closes 7 Dec 2026</span><a href="https://csr-ngscholarship.totalenergies.com/scholarships" target="_blank" rel="noopener">Official details ↗</a></div>
         </article>
-        <article class="opportunity-card" data-name="NNPC TotalEnergies International Scholarship" data-level="Postgraduate" data-type="Scholarship" data-tags="Nigeria France masters international">
+        <article class="opportunity-card" data-name="NNPC TotalEnergies International Scholarship" data-level="Postgraduate" data-destinations="France" data-type="Scholarship" data-tags="Nigeria France masters international">
           <div class="card-top"><span class="category">INTERNATIONAL · SCHOLARSHIP</span><span class="bookmark" aria-hidden="true">☆</span></div>
           <div class="provider-icon blue">T</div><h3>NNPC / TotalEnergies International Scholarship</h3><p class="card-desc">Full-board master's scholarship opportunity in France for eligible young Nigerian graduates.</p>
           <div class="meta"><span>Postgraduate</span><span>France</span></div>
           <button class="details-button" type="button" data-details>View eligibility & details →</button>
           <div class="card-bottom"><span class="status status-open">Open · Closes 31 Jan 2027</span><a href="https://csr-ngscholarship.totalenergies.com/scholarships" target="_blank" rel="noopener">Official details ↗</a></div>
         </article>
-        <article class="opportunity-card" data-name="Commonwealth Shared Scholarships 2027" data-level="Postgraduate" data-type="Scholarship" data-tags="Nigeria United Kingdom masters Commonwealth fully funded">
+        <article class="opportunity-card" data-name="Commonwealth Shared Scholarships 2027" data-level="Postgraduate" data-destinations="United Kingdom" data-type="Scholarship" data-tags="Nigeria United Kingdom masters Commonwealth fully funded">
           <div class="card-top"><span class="category">COMMONWEALTH · SCHOLARSHIP</span><span class="bookmark" aria-hidden="true">☆</span></div>
           <div class="provider-icon purple">C</div><h3>Commonwealth Shared Scholarships 2027</h3><p class="card-desc">Master's funding at participating UK universities for eligible applicants from Commonwealth countries, including Nigeria.</p>
           <div class="meta"><span>Postgraduate</span><span>United Kingdom</span></div>
           <button class="details-button" type="button" data-details>View eligibility & details →</button>
           <div class="card-bottom"><span class="status status-open">Closes 8 Dec 2026 · 16:00 GMT</span><a href="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications" target="_blank" rel="noopener">Official details ↗</a></div>
         </article>
-        <article class="opportunity-card" data-name="Federal Government Nigerian Scholarship Award" data-level="Various levels" data-type="Scholarship" data-tags="Nigeria undergraduate HND postgraduate public tertiary institutions">
+        <article class="opportunity-card" data-name="Federal Government Nigerian Scholarship Award" data-level="Various levels" data-destinations="Nigeria" data-type="Scholarship" data-tags="Nigeria undergraduate HND postgraduate public tertiary institutions">
           <div class="card-top"><span class="category">NIGERIA · GOVERNMENT</span><span class="bookmark" aria-hidden="true">☆</span></div>
           <div class="provider-icon green">N</div><h3>Nigerian Scholarship Award</h3><p class="card-desc">Federal Ministry of Education programme information for eligible students in Nigerian public tertiary institutions. Check the portal for a current application call.</p>
           <div class="meta"><span>Undergraduate · HND · Postgraduate</span><span>Nigeria</span></div>
@@ -94,7 +94,40 @@
       <div class="empty-state" id="emptyState" hidden>No matching programme profiles. Try a different search or filter.</div>
     </section>
 
-    <section class="steps-section" id="how-it-works">
+
+    <section class="profile-section section-wrap" id="free-profile">
+      <div class="profile-intro">
+        <span class="section-kicker">FREE STUDENT PROFILE</span>
+        <h2>Find opportunities that fit your goals</h2>
+        <p>Tell us what you want to study, your current education level and where you hope to study. We'll show programme profiles that may fit your level and destination.</p>
+        <span class="profile-free-note">Free to use · No payment required · No account required</span>
+      </div>
+      <div class="profile-panel">
+        <form id="matchingProfileForm">
+          <label for="profileCourse">Course or area of study</label>
+          <input id="profileCourse" name="course" type="text" maxlength="80" placeholder="e.g. Computer Science, Nursing, Accounting" required>
+          <label for="profileLevel">Your education level</label>
+          <select id="profileLevel" name="level" required>
+            <option value="">Choose your level</option>
+            <option value="Undergraduate">Undergraduate</option>
+            <option value="Postgraduate">Postgraduate (Master's)</option>
+            <option value="Doctoral">Doctoral</option>
+          </select>
+          <label for="profileDestination">Where would you like to study?</label>
+          <select id="profileDestination" name="destination" required>
+            <option value="">Choose a destination</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="France">France</option>
+            <option value="Any">I'm open to any destination</option>
+          </select>
+          <button class="button button-green" type="submit">Find my matches →</button>
+        </form>
+        <div id="profileResults" class="profile-results" aria-live="polite" hidden></div>
+      </div>
+      <p class="profile-privacy">Your profile is saved only in this browser on this device. It is not sent to our servers. Course-specific eligibility is not yet used for matching, so always confirm your course and all requirements with the official scholarship provider.</p>
+    </section>
+\n    <section class="steps-section" id="how-it-works">
       <div class="section-wrap"><div class="center-heading"><span class="section-kicker">A CLEARER WAY FORWARD</span><h2>Your search, made simpler</h2><p>Finding an opportunity is only the beginning. We'll help you understand the next steps.</p></div>
         <div class="steps-grid">
           <div class="step"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Search programmes by study level, subject, destination and opportunity type.</p></div>
