@@ -100,3 +100,89 @@ document.querySelectorAll("[data-save]").forEach(button=>button.addEventListener
   }
   renderSaved();updateSaveButtons();button.disabled=!currentUser;
 }));
+
+
+// Free student profile and basic scholarship matching
+const matchingProfileForm=document.getElementById("matchingProfileForm");
+const profileResults=document.getElementById("profileResults");
+const profileStorageKey="sfa_free_student_profile_v1";
+function showProfileMatches(profile){
+  const matching=cards.filter(card=>{
+    const levelMatch=card.dataset.level===profile.level||card.dataset.level==="Various levels";
+    const destinations=(card.dataset.destinations||"").split(",").map(value=>value.trim());
+    const destinationMatch=profile.destination==="Any"||destinations.includes(profile.destination);
+    return levelMatch&&destinationMatch;
+  });
+  profileResults.replaceChildren();
+  const heading=document.createElement("h3");
+  heading.textContent="Your basic matches";
+  profileResults.append(heading);
+  const summary=document.createElement("p");
+  summary.className="profile-summary";
+  summary.textContent="Course: "+profile.course+" · Level: "+profile.level+" · Destination: "+(profile.destination==="Any"?"Open to any destination":profile.destination);
+  profileResults.append(summary);
+  if(!matching.length){
+    const message=document.createElement("p");
+    message.textContent="We don't have a starter programme profile matching that level and destination yet. Try choosing any destination or check back as the directory grows.";
+    profileResults.append(message);
+  }else{
+    const list=document.createElement("ul");
+    matching.forEach(card=>{
+      const item=document.createElement("li");
+      const name=document.createElement("strong");
+      name.textContent=card.querySelector("h3").textContent;
+      const detail=document.createElement("span");
+      detail.textContent="This programme matches your selected study level and destination. Course eligibility still needs to be checked with the provider.";
+      const link=document.createElement("a");
+      link.href="#opportunities";
+      link.textContent="View programme profile";
+      link.addEventListener("click",()=>{
+        searchInput.value="";
+        levelFilter.value="";
+        typeFilter.value="";
+        filterOpportunities();
+        card.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      item.append(name,detail,link);
+      list.append(item);
+    });
+    profileResults.append(list);
+  }
+  const note=document.createElement("p");
+  note.className="profile-match-note";
+  note.textContent="These are preliminary matches based on study level and destination only—not a confirmation that you are eligible or that applications are open.";
+  profileResults.append(note);
+  const clear=document.createElement("button");
+  clear.type="button";
+  clear.className="profile-clear";
+  clear.textContent="Clear my profile";
+  clear.addEventListener("click",()=>{
+    localStorage.removeItem(profileStorageKey);
+    matchingProfileForm.reset();
+    profileResults.hidden=true;
+    profileResults.replaceChildren();
+  });
+  profileResults.append(clear);
+  profileResults.hidden=false;
+}
+matchingProfileForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  const profile={
+    course:document.getElementById("profileCourse").value.trim(),
+    level:document.getElementById("profileLevel").value,
+    destination:document.getElementById("profileDestination").value
+  };
+  if(!profile.course||!profile.level||!profile.destination)return;
+  try{localStorage.setItem(profileStorageKey,JSON.stringify(profile));}
+  catch(error){/* Matching still works if browser storage is unavailable. */}
+  showProfileMatches(profile);
+});
+try{
+  const savedProfile=JSON.parse(localStorage.getItem(profileStorageKey)||"null");
+  if(savedProfile&&savedProfile.course&&savedProfile.level&&savedProfile.destination){
+    document.getElementById("profileCourse").value=savedProfile.course;
+    document.getElementById("profileLevel").value=savedProfile.level;
+    document.getElementById("profileDestination").value=savedProfile.destination;
+    showProfileMatches(savedProfile);
+  }
+}catch(error){localStorage.removeItem(profileStorageKey);}
