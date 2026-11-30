@@ -106,6 +106,47 @@ document.querySelectorAll("[data-save]").forEach(button=>button.addEventListener
 const matchingProfileForm=document.getElementById("matchingProfileForm");
 const profileResults=document.getElementById("profileResults");
 const profileStorageKey="sfa_free_student_profile_v1";
+function normalizeCourse(value){
+  return value.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\\s+/g," ").trim();
+}
+function courseAreas(course){
+  const value=normalizeCourse(course);
+  const areas=[];
+  const groups={
+    computing:["computer","computing","software","cyber","artificial intelligence","data science","information technology","information systems","IT","ICT","machine learning"],
+    engineering:["engineering","mechanical","electrical","civil","chemical","aerospace","biomedical","renewable energy","robotics"],
+    geosciences:["geology","geoscience","geophysics","earth science","petroleum geology","mining"],
+    management:["management","business","administration","entrepreneurship","marketing","accounting","finance","economics","logistics","supply chain"],
+    health:["health","medicine","medical","nursing","pharmacy","pharmaceutical","nutrition","veterinary","clinical","public health","biomedical science"],
+    education:["education","teaching","learning","curriculum","special needs"],
+    environment:["environment","climate","agriculture","agricultural","food science","conservation","sustainability","forestry","water"],
+    governance:["law","politics","political science","international relations","diplomacy","security","criminology","governance","development studies","social science","human rights"]
+  };
+  Object.entries(groups).forEach(([area,terms])=>{
+    if(terms.some(term=>value.includes(normalizeCourse(term))))areas.push(area);
+  });
+  return areas;
+}
+function assessCourse(card,profile){
+  const name=card.dataset.name||"";
+  const areas=courseAreas(profile.course);
+  if(name.includes("National Merit Scholarship")){
+    return {kind:"good",text:"Course requirement: the official NMSS page says students are supported irrespective of course of study. You must still meet its level, university, UTME and CGPA conditions."};
+  }
+  if(name.includes("International Scholarship")){
+    const relevant=areas.some(area=>["management","engineering","geosciences"].includes(area));
+    return relevant
+      ? {kind:"review",text:"Potential subject-area match: the official TIS page lists Management Science, Engineering and Geosciences. Confirm that your exact programme is accepted."}
+      : {kind:"caution",text:"The official TIS page lists Management Science, Engineering and Geosciences. Your course does not clearly match those broad areas; check the provider before applying."};
+  }
+  if(name.includes("Commonwealth Shared")){
+    const relevant=areas.length>0;
+    return relevant
+      ? {kind:"review",text:"Potential subject-area match: the CSC publishes an approved list of specific master's courses. Check that your exact course and university appear on the official 2027/28 list."}
+      : {kind:"caution",text:"The CSC scholarship is limited to approved master's courses. Your course area is not clearly identified by this basic matcher; check the official course list."};
+  }
+  return {kind:"unknown",text:"Course eligibility is not specified in this starter profile. Check the current official government call for your exact course and study level."};
+}
 function showProfileMatches(profile){
   const matching=cards.filter(card=>{
     const levelMatch=card.dataset.level===profile.level||card.dataset.level==="Various levels";
@@ -123,16 +164,18 @@ function showProfileMatches(profile){
   profileResults.append(summary);
   if(!matching.length){
     const message=document.createElement("p");
-    message.textContent="We don't have a starter programme profile matching that level and destination yet. Try choosing any destination or check back as the directory grows.";
+    message.textContent="We don't have a starter programme profile matching that study level and destination yet. Try choosing any destination or check back as the directory grows.";
     profileResults.append(message);
   }else{
     const list=document.createElement("ul");
     matching.forEach(card=>{
+      const assessment=assessCourse(card,profile);
       const item=document.createElement("li");
+      item.className="match-item match-"+assessment.kind;
       const name=document.createElement("strong");
       name.textContent=card.querySelector("h3").textContent;
       const detail=document.createElement("span");
-      detail.textContent="This programme matches your selected study level and destination. Course eligibility still needs to be checked with the provider.";
+      detail.textContent=assessment.text;
       const link=document.createElement("a");
       link.href="#opportunities";
       link.textContent="View programme profile";
@@ -150,7 +193,7 @@ function showProfileMatches(profile){
   }
   const note=document.createElement("p");
   note.className="profile-match-note";
-  note.textContent="These are preliminary matches based on study level and destination only—not a confirmation that you are eligible or that applications are open.";
+  note.textContent="Results are screened by study level and destination, with a preliminary course-area check where official programme information is available. This is not a final eligibility decision or confirmation that applications are open.";
   profileResults.append(note);
   const clear=document.createElement("button");
   clear.type="button";
