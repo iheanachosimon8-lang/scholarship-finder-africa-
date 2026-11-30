@@ -22,7 +22,7 @@
     <nav id="mainNav">
       <a href="#opportunities">Find scholarships</a>
       <a href="#how-it-works">How it works</a>
-      <a href="#guides">Application tips</a><a href="#document-checklist">Document checklist</a>
+      <a href="#guides">Application tips</a><a href="#document-checklist">Document checklist</a><a href="#application-tracker">Track applications</a>
       <a href="#student-account">Student account</a><a href="#membership">Membership</a><a class="nav-cta" href="#newsletter">Get alerts <span>→</span></a>
     </nav>
   </header>
@@ -172,6 +172,21 @@
       <div class="guide-list"><div><span>01</span><b>Prepare your documents</b><small>Build a checklist before you begin.</small></div><div><span>02</span><b>Write your personal statement</b><small>Tell your story with clarity and evidence.</small></div><div><span>03</span><b>Track your deadlines</b><small>Give yourself time to submit carefully.</small></div></div>
     </section>
 
+
+    <section class="tracker-section section-wrap" id="application-tracker">
+      <div class="tracker-intro"><span class="section-kicker">YOUR APPLICATION JOURNEY</span><h2>Track your scholarship applications</h2><p>Add each opportunity and update its progress as you move forward. This free tracker saves entries only in this browser on this device.</p></div>
+      <div class="tracker-panel">
+        <form id="trackerForm" class="tracker-form">
+          <label for="trackerName">Scholarship or programme name</label><input id="trackerName" maxlength="120" placeholder="e.g. Commonwealth Shared Scholarship" required>
+          <div class="tracker-fields"><div><label for="trackerDeadline">Application deadline (optional)</label><input id="trackerDeadline" type="date"></div><div><label for="trackerStage">Current progress</label><select id="trackerStage"><option>Not started</option><option>Preparing documents</option><option>Application submitted</option><option>Awaiting response</option><option>Successful</option><option>Unsuccessful</option></select></div></div>
+          <label for="trackerNotes">Notes (optional)</label><textarea id="trackerNotes" rows="2" maxlength="500" placeholder="Add a reminder or next step"></textarea>
+          <button class="button button-green" type="submit">Add to my tracker →</button>
+        </form>
+        <div class="tracker-list-head"><h3>My applications</h3><span id="trackerCount">0 applications</span></div>
+        <div id="trackerList" class="tracker-list" aria-live="polite"></div>
+        <p class="tracker-privacy">Entries are stored in this browser, not on our server, and may not appear on another device. Do not enter passwords or sensitive documents. Confirm deadlines with the official provider.</p>
+      </div>
+    </section>
     <section class="membership-section section-wrap" id="membership">
       <div class="center-heading">
         <span class="section-kicker">SIMPLE STUDENT MEMBERSHIP</span>
