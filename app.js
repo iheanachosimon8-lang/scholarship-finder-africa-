@@ -229,3 +229,106 @@ try{
     showProfileMatches(savedProfile);
   }
 }catch(error){localStorage.removeItem(profileStorageKey);}
+
+
+// Free scholarship application document checklist
+const checklistProgramme=document.getElementById("checklistProgramme");
+const checklistItems=document.getElementById("checklistItems");
+const checklistProgressText=document.getElementById("checklistProgressText");
+const checklistProgressPercent=document.getElementById("checklistProgressPercent");
+const checklistProgressBar=document.getElementById("checklistProgressBar");
+const checklistHelper=document.getElementById("checklistHelper");
+const checklistStorageKey="sfa_document_checklist_v1";
+const checklistData={
+  general:[
+    ["identity","Passport or valid national identity document","Check the provider's accepted identity documents and validity rules."],
+    ["academic","Academic certificates and transcripts","Prepare the certificates and transcripts relevant to your previous studies."],
+    ["cv","Updated CV or résumé","Include your education, experience, skills and relevant achievements."],
+    ["statement","Personal statement or motivation letter","Write to the scholarship's actual prompt and word limit, if required."],
+    ["references","Recommendation letters or referee details","Ask referees early and follow the provider's instructions."],
+    ["admission","Admission letter or proof of course application","Only required by some scholarships; check whether admission must be secured first."],
+    ["citizenship","Proof of citizenship or residence","Use the exact evidence requested for the scholarship."],
+    ["language","English-language or other test results","Only if required for the course or scholarship."]
+  ],
+  undergraduate:[
+    ["identity","Passport or valid national identity document","Check the provider's accepted identity documents and validity rules."],
+    ["academic","Secondary school results and certificates","Prepare WAEC, NECO or other results only as requested by the provider."],
+    ["admission","University admission letter or application evidence","Some undergraduate awards require proof of current enrolment instead."],
+    ["transcript","Current academic record or transcript","Relevant if you are already enrolled at a university."],
+    ["statement","Personal statement or motivation letter","Follow the scholarship's prompt and word limit."],
+    ["references","Recommendation or school reference","Check who is permitted to provide the reference."],
+    ["citizenship","Proof of citizenship or residence","Follow the exact eligibility evidence listed in the official call."],
+    ["extra","Other programme-specific evidence","For example, UTME result, CGPA or financial information, only where requested."]
+  ],
+  postgraduate:[
+    ["identity","Passport or valid national identity document","Check the provider's accepted identity documents and validity rules."],
+    ["degree","Bachelor's degree certificate","Check whether provisional certificates are accepted."],
+    ["transcript","University academic transcript","Request an official copy early if your university needs processing time."],
+    ["cv","Updated academic CV or résumé","Include education, work, research, volunteering and relevant achievements."],
+    ["statement","Personal statement or study plan","Address the scholarship and course requirements directly."],
+    ["references","Academic or professional recommendation letters","Follow the required number, format and referee instructions."],
+    ["admission","Admission letter or proof of course application","Check whether you must apply to a university separately."],
+    ["language","English-language or other test results","Only if required by the university or scholarship."]
+  ],
+  doctoral:[
+    ["identity","Passport or valid national identity document","Check the provider's accepted identity documents and validity rules."],
+    ["degree","Previous degree certificates","Prepare the degrees required for doctoral entry."],
+    ["transcript","Academic transcripts","Include the records requested by the university or funding body."],
+    ["cv","Academic CV","Include research experience, publications, presentations and relevant work."],
+    ["proposal","Research proposal or statement of research interests","Follow the department's topic, length and formatting instructions."],
+    ["references","Academic recommendation letters","Choose referees familiar with your academic or research work."],
+    ["supervisor","Supervisor contact or acceptance, if required","Some doctoral routes require a supervisor before applying; others do not."],
+    ["language","English-language or other test results","Only if required by the university or scholarship."]
+  ]
+};
+let checklistState={};
+try{checklistState=JSON.parse(localStorage.getItem(checklistStorageKey)||"{}")||{};}catch(error){checklistState={};}
+function renderDocumentChecklist(){
+  const type=checklistProgramme.value;
+  const items=checklistData[type]||checklistData.general;
+  const done=checklistState[type]||{};
+  checklistItems.replaceChildren();
+  items.forEach(([id,label,help])=>{
+    const row=document.createElement("label");
+    row.className="checklist-row";
+    const input=document.createElement("input");
+    input.type="checkbox";
+    input.checked=!!done[id];
+    input.addEventListener("change",()=>{
+      if(!checklistState[type])checklistState[type]={};
+      checklistState[type][id]=input.checked;
+      try{localStorage.setItem(checklistStorageKey,JSON.stringify(checklistState));}catch(error){}
+      updateChecklistProgress();
+    });
+    const copy=document.createElement("span");
+    copy.className="checklist-copy";
+    const title=document.createElement("strong");
+    title.textContent=label;
+    const description=document.createElement("small");
+    description.textContent=help;
+    copy.append(title,description);
+    row.append(input,copy);
+    checklistItems.append(row);
+  });
+  checklistHelper.textContent="Tick each item when you have prepared it. Your progress for this checklist is saved on this device.";
+  updateChecklistProgress();
+}
+function updateChecklistProgress(){
+  const type=checklistProgramme.value,items=checklistData[type]||checklistData.general;
+  const done=checklistState[type]||{};
+  const count=items.filter(item=>done[item[0]]).length;
+  const percent=Math.round(count/items.length*100);
+  checklistProgressText.textContent=count+" of "+items.length+" prepared";
+  checklistProgressPercent.textContent=percent+"%";
+  checklistProgressBar.style.width=percent+"%";
+  checklistProgressBar.setAttribute("aria-valuenow",String(percent));
+}
+checklistProgramme.addEventListener("change",renderDocumentChecklist);
+document.getElementById("checklistReset").addEventListener("click",()=>{
+  if(!window.confirm("Reset the ticks for this checklist?"))return;
+  checklistState[checklistProgramme.value]={};
+  try{localStorage.setItem(checklistStorageKey,JSON.stringify(checklistState));}catch(error){}
+  renderDocumentChecklist();
+});
+document.getElementById("checklistPrint").addEventListener("click",()=>window.print());
+renderDocumentChecklist();
