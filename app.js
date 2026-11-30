@@ -368,6 +368,42 @@ renderDocumentChecklist();
   });
 })();
 
+// CV builder: creates an editable CV draft in the browser only.
+(function initCvBuilder(){
+  const form=document.getElementById("cvForm"),wrap=document.getElementById("cvOutputWrap");
+  if(!form||!wrap)return;
+  const get=id=>document.getElementById(id).value.trim();
+  const output=document.getElementById("cvOutput"),counter=document.getElementById("cvWordCount"),message=document.getElementById("cvMessage");
+  function words(value){const clean=value.trim();return clean?clean.split(/\\s+/).length:0;}
+  function updateCount(){const n=words(output.value);counter.textContent=n+" "+(n===1?"word":"words");}
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const name=get("cvName"),education=get("cvEducation");
+    if(!name||!education){message.textContent="Please enter your full name and education details.";wrap.hidden=false;return;}
+    const lines=[name.toUpperCase()];
+    const contact=[get("cvEmail"),get("cvPhone"),get("cvLocation")].filter(Boolean);
+    if(contact.length)lines.push(contact.join(" | "));
+    lines.push("","EDUCATION",education);
+    const experience=get("cvExperience");if(experience)lines.push("","EXPERIENCE, PROJECTS & VOLUNTEERING",experience);
+    const skills=get("cvSkills");if(skills)lines.push("","SKILLS",skills);
+    const achievements=get("cvAchievements");if(achievements)lines.push("","AWARDS, ACHIEVEMENTS & LEADERSHIP",achievements);
+    const languages=get("cvLanguages");if(languages)lines.push("","LANGUAGES",languages);
+    const references=get("cvReferences");if(references)lines.push("","REFERENCES",references);
+    output.value=lines.join("\\n");
+    wrap.hidden=false;message.textContent="Your CV draft is ready. Review the details and tailor it to the scholarship before using it.";updateCount();
+    wrap.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  output.addEventListener("input",updateCount);
+  document.getElementById("copyCv").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(output.value);message.textContent="CV copied. You can paste it into your document editor.";}
+    catch(error){output.select();message.textContent="Select the highlighted text and use your browser's Copy option.";}
+  });
+  document.getElementById("clearCv").addEventListener("click",()=>{
+    if(!confirm("Clear this CV draft and the details in the form?"))return;
+    form.reset();output.value="";wrap.hidden=true;message.textContent="";updateCount();
+  });
+})();
+
 // Free application tracker with local deadline reminders.
 (function initApplicationTracker(){
   const form=document.getElementById("trackerForm"),list=document.getElementById("trackerList");
