@@ -101,3 +101,14 @@
 .tracker-privacy{font-size:10px;line-height:1.7;color:#77847b;margin:18px 0 0}
 @media(max-width:700px){.tracker-section{grid-template-columns:1fr;gap:16px;padding-top:52px;padding-bottom:52px}.tracker-intro h2{font-size:26px}}
 @media(max-width:480px){.tracker-fields{grid-template-columns:1fr;gap:0}}
+
+/* Deadline reminder display */
+.tracker-alerts{margin-top:14px}
+.tracker-alert-box{background:#fff7e5;border:1px solid #efdfb6;border-radius:9px;padding:13px 15px;color:#70561c;font-size:12px;line-height:1.6}
+.tracker-alert-box strong{display:block;font-size:13px;margin-bottom:5px}
+.tracker-alert-box ul{margin:5px 0 0;padding-left:18px}
+.tracker-no-alert{font-size:11px;color:var(--muted);margin:12px 0}
+.tracker-notification-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 15px}
+.tracker-alert-button{border:1px solid #cbdccd;border-radius:7px;background:#f2f8f2;color:var(--green);padding:9px 12px;font:700 11px "DM Sans";cursor:pointer}
+#notificationStatus{font-size:10px;color:var(--muted);line-height:1.5}
+.tracker-card-due{border-color:#e8d39b;background:#fffdf7}
