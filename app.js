@@ -334,20 +334,65 @@ document.getElementById("checklistPrint").addEventListener("click",()=>window.pr
 renderDocumentChecklist();
 
  
-// Free application progress tracker; saved only in this browser.
+// Free application tracker with local deadline reminders.
 (function initApplicationTracker(){
   const form=document.getElementById("trackerForm"),list=document.getElementById("trackerList");
   if(!form||!list)return;
-  const key="sfa_application_tracker_v1";
+  const key="sfa_application_tracker_v1",noticeKey="sfa_deadline_notices_v1";
   const nameInput=document.getElementById("trackerName"),deadlineInput=document.getElementById("trackerDeadline");
   const stageInput=document.getElementById("trackerStage"),notesInput=document.getElementById("trackerNotes");
-  const count=document.getElementById("trackerCount");
+  const reminderInput=document.getElementById("trackerReminder"),count=document.getElementById("trackerCount");
+  const alerts=document.getElementById("trackerAlerts"),enableButton=document.getElementById("enableDeadlineAlerts"),notificationStatus=document.getElementById("notificationStatus");
   const stages=["Not started","Preparing documents","Application submitted","Awaiting response","Successful","Unsuccessful"];
-  let entries=[];
+  let entries=[],notices=[];
   try{entries=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(entries))entries=[];}catch(error){entries=[];}
+  try{notices=JSON.parse(localStorage.getItem(noticeKey)||"[]");if(!Array.isArray(notices))notices=[];}catch(error){notices=[];}
   function save(){try{localStorage.setItem(key,JSON.stringify(entries));}catch(error){alert("Your browser could not save the tracker. Check available device storage.");}}
+  function daysUntil(dateString){
+    if(!dateString)return null;
+    const parts=dateString.split("-").map(Number);
+    if(parts.length!==3||parts.some(Number.isNaN))return null;
+    const target=Date.UTC(parts[0],parts[1]-1,parts[2]);
+    const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+    return Math.round((target-today)/86400000);
+  }
+  function deadlineText(entry){
+    const days=daysUntil(entry.deadline);
+    if(days===null)return "";
+    if(days<0)return "Deadline passed "+Math.abs(days)+" day"+(days===-1?"":"s")+" ago";
+    if(days===0)return "Deadline is today";
+    return days+" day"+(days===1?"":"s")+" remaining";
+  }
+  function reminderEntries(){
+    return entries.filter(entry=>{
+      const days=daysUntil(entry.deadline),before=Number(entry.reminderDays??7);
+      return days!==null&&days>=0&&before>=0&&days<=before&&!["Successful","Unsuccessful"].includes(entry.stage);
+    });
+  }
+  function checkBrowserAlerts(){
+    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    reminderEntries().forEach(entry=>{
+      const token=entry.id+":"+entry.deadline+":"+entry.reminderDays;
+      if(notices.includes(token))return;
+      try{
+        new Notification("Scholarship deadline reminder",{body:entry.name+" — "+deadlineText(entry)+". Open Scholarship Finder Africa to review your next step."});
+        notices.push(token);localStorage.setItem(noticeKey,JSON.stringify(notices));
+      }catch(error){}
+    });
+  }
   function render(){
     list.replaceChildren();count.textContent=entries.length+" application"+(entries.length===1?"":"s");
+    alerts.replaceChildren();
+    const due=reminderEntries();
+    if(due.length){
+      const box=document.createElement("div");box.className="tracker-alert-box";
+      const title=document.createElement("strong");title.textContent="Upcoming deadline"+(due.length===1?"":"s");box.append(title);
+      const ul=document.createElement("ul");
+      due.forEach(entry=>{const li=document.createElement("li");li.textContent=entry.name+" — "+deadlineText(entry);ul.append(li);});
+      box.append(ul);alerts.append(box);
+    }else{
+      const p=document.createElement("p");p.className="tracker-no-alert";p.textContent="No deadlines are within your selected reminder windows.";alerts.append(p);
+    }
     if(!entries.length){const p=document.createElement("p");p.className="tracker-empty";p.textContent="No applications added yet. Add your first scholarship above.";list.append(p);return;}
     entries.forEach(entry=>{
       const card=document.createElement("article");card.className="tracker-card";
@@ -356,20 +401,33 @@ renderDocumentChecklist();
       const remove=document.createElement("button");remove.type="button";remove.className="tracker-remove";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+entry.name);
       remove.addEventListener("click",()=>{if(!confirm("Remove this application from your tracker?"))return;entries=entries.filter(item=>item.id!==entry.id);save();render();});
       heading.append(remove);card.append(heading);
-      if(entry.deadline){const date=document.createElement("p");date.className="tracker-deadline";date.textContent="Deadline: "+new Date(entry.deadline+"T00:00:00").toLocaleDateString();card.append(date);}
+      if(entry.deadline){
+        const date=document.createElement("p");date.className="tracker-deadline";date.textContent="Deadline: "+new Date(entry.deadline+"T00:00:00").toLocaleDateString()+" · "+deadlineText(entry);card.append(date);
+        if(daysUntil(entry.deadline)!==null&&daysUntil(entry.deadline)<=Number(entry.reminderDays??7)&&daysUntil(entry.deadline)>=0&&Number(entry.reminderDays??7)>=0&&!["Successful","Unsuccessful"].includes(entry.stage))card.classList.add("tracker-card-due");
+      }
       const stageLabel=document.createElement("label");stageLabel.textContent="Progress status";stageLabel.htmlFor="stage-"+entry.id;card.append(stageLabel);
       const select=document.createElement("select");select.id="stage-"+entry.id;select.className="tracker-stage";
       stages.forEach(stage=>{const option=document.createElement("option");option.value=stage;option.textContent=stage;select.append(option);});
       select.value=stages.includes(entry.stage)?entry.stage:stages[0];
-      select.addEventListener("change",()=>{entry.stage=select.value;save();});card.append(select);
+      select.addEventListener("change",()=>{entry.stage=select.value;save();render();});card.append(select);
       if(entry.notes){const notes=document.createElement("p");notes.className="tracker-notes";notes.textContent=entry.notes;card.append(notes);}
       list.append(card);
     });
   }
   form.addEventListener("submit",event=>{
     event.preventDefault();const name=nameInput.value.trim();if(!name)return;
-    entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,deadline:deadlineInput.value,stage:stageInput.value,notes:notesInput.value.trim()});
-    save();form.reset();render();
+    entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,deadline:deadlineInput.value,stage:stageInput.value,notes:notesInput.value.trim(),reminderDays:Number(reminderInput.value)});
+    save();form.reset();render();checkBrowserAlerts();
   });
-  render();
+  enableButton.addEventListener("click",async()=>{
+    if(!("Notification" in window)){notificationStatus.textContent="This browser does not support notifications. In-page reminders will still appear when you visit.";return;}
+    try{
+      const permission=await Notification.requestPermission();
+      notificationStatus.textContent=permission==="granted"?"Browser alerts enabled. We'll check reminders when you open this page.": "Browser alerts were not enabled. In-page reminders will still appear when you visit.";
+      checkBrowserAlerts();
+    }catch(error){notificationStatus.textContent="Could not enable browser alerts. In-page reminders remain available.";}
+  });
+  if(!("Notification" in window))enableButton.hidden=true;
+  else if(Notification.permission==="granted")notificationStatus.textContent="Browser alerts are enabled and checked when you visit this page.";
+  render();checkBrowserAlerts();
 })();
