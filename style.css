@@ -52,3 +52,29 @@
 .profile-privacy{grid-column:1/-1;margin:0}
 .profile-clear{border:0;background:transparent;color:var(--green);font:700 11px "DM Sans";padding:8px 0;cursor:pointer}
 @media(max-width:700px){.profile-section{grid-template-columns:1fr;gap:18px;padding-top:52px;padding-bottom:52px}.profile-intro h2{font-size:26px}.profile-privacy{grid-column:auto}}
+
+/* Free document preparation checklist */
+.checklist-section{padding-top:68px;padding-bottom:70px;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.checklist-intro h2{font:800 30px Manrope;line-height:1.2;margin:9px 0 12px}
+.checklist-intro p{font-size:13px;line-height:1.8;color:var(--muted)}
+.checklist-panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;box-shadow:var(--shadow)}
+.checklist-toolbar label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
+.checklist-toolbar select{width:100%;height:44px;border:1px solid #d9e3da;border-radius:7px;padding:0 11px;background:#fff;color:var(--ink);font:13px "DM Sans"}
+.checklist-progress{margin:20px 0 8px}
+.checklist-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;color:var(--deep);margin-bottom:8px}
+.progress-track{height:9px;border-radius:10px;background:#edf2ed;overflow:hidden}
+.progress-track span{display:block;height:100%;width:0;background:var(--green2);border-radius:10px;transition:width .2s}
+.checklist-helper{font-size:10px;color:var(--muted)}
+.checklist-items{display:grid;gap:9px;margin:15px 0}
+.checklist-row{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.checklist-row input{width:18px;height:18px;accent-color:var(--green);margin-top:2px;flex:none}
+.checklist-copy{display:grid;gap:3px}
+.checklist-copy strong{font-size:12px;color:var(--deep)}
+.checklist-copy small{font-size:10px;line-height:1.6;color:var(--muted)}
+.checklist-row:has(input:checked){background:#f3f8f3;border-color:#cbdccd}
+.checklist-row:has(input:checked) strong{text-decoration:line-through;color:#718078}
+.checklist-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:17px}
+.checklist-reset{border:0;background:transparent;color:var(--green);font:700 11px "DM Sans";cursor:pointer;padding:10px}
+.checklist-warning{font-size:10px;line-height:1.7;color:#79652f;background:#fff8e8;border-radius:8px;padding:12px;margin:18px 0 0}
+@media(max-width:700px){.checklist-section{grid-template-columns:1fr;gap:16px;padding-top:52px;padding-bottom:52px}.checklist-intro h2{font-size:26px}}
+@media print{body *{visibility:hidden!important}.checklist-panel,.checklist-panel *{visibility:visible!important}.checklist-panel{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}.checklist-actions,.checklist-toolbar{display:none!important}}
