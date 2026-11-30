@@ -129,3 +129,22 @@
 .guide-detail ul,.guide-detail ol{padding-left:18px}
 .guide-detail a{color:var(--green);font-weight:800}
 @media(max-width:700px){.guide-section{grid-template-columns:1fr;gap:22px}.guide-detail{padding-left:17px}}
+
+/* Personal statement builder */
+.statement-section{padding:65px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.statement-intro h2{font:800 30px Manrope;line-height:1.2;margin:9px 0 12px}
+.statement-intro p{font-size:13px;line-height:1.8;color:var(--muted)}
+.statement-note{font-size:10px!important;line-height:1.7!important;background:#fff8e8;border-radius:8px;padding:12px;color:#79652f!important}
+.statement-panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;box-shadow:var(--shadow)}
+.statement-form label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}
+.statement-form input,.statement-form textarea,.statement-output-wrap textarea{width:100%;border:1px solid #d9e3da;border-radius:7px;padding:11px;background:#fff;color:var(--ink);font:13px "DM Sans";line-height:1.6}
+.statement-form textarea,.statement-output-wrap textarea{resize:vertical}
+.statement-form>.button{width:100%;margin-top:16px}
+.statement-output-wrap{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.statement-output-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.statement-output-head h3{font-size:17px;margin:0}.statement-output-head span{font-size:11px;color:var(--muted)}
+.statement-output-wrap textarea{margin-top:12px;min-height:280px}
+.statement-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.statement-secondary{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--deep);padding:11px 15px;font:700 12px "DM Sans"}
+.statement-message{font-size:11px;color:var(--green);line-height:1.6}
+@media(max-width:700px){.statement-section{grid-template-columns:1fr;gap:16px;padding:50px 0}.statement-intro h2{font-size:26px}}
