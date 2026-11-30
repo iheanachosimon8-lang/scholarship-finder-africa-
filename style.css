@@ -78,3 +78,26 @@
 .checklist-warning{font-size:10px;line-height:1.7;color:#79652f;background:#fff8e8;border-radius:8px;padding:12px;margin:18px 0 0}
 @media(max-width:700px){.checklist-section{grid-template-columns:1fr;gap:16px;padding-top:52px;padding-bottom:52px}.checklist-intro h2{font-size:26px}}
 @media print{body *{visibility:hidden!important}.checklist-panel,.checklist-panel *{visibility:visible!important}.checklist-panel{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}.checklist-actions,.checklist-toolbar{display:none!important}}
+
+ 
+/* Application progress tracker */
+.tracker-section{padding-top:68px;padding-bottom:70px;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.tracker-intro h2{font:800 30px Manrope;line-height:1.2;margin:9px 0 12px}
+.tracker-intro p{font-size:13px;line-height:1.8;color:var(--muted)}
+.tracker-panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;box-shadow:var(--shadow)}
+.tracker-form label,.tracker-card label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}
+.tracker-form input,.tracker-form select,.tracker-form textarea,.tracker-stage{width:100%;border:1px solid #d9e3da;border-radius:7px;padding:11px;background:#fff;color:var(--ink);font:13px "DM Sans"}
+.tracker-form textarea{resize:vertical}
+.tracker-form>.button{width:100%;margin-top:15px}
+.tracker-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tracker-list-head{display:flex;justify-content:space-between;align-items:center;margin-top:27px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tracker-list-head h3{font-size:17px;margin:0}.tracker-list-head span,.tracker-empty{font-size:11px;color:var(--muted)}
+.tracker-list{display:grid;gap:11px;margin-top:13px}
+.tracker-card{border:1px solid var(--line);border-radius:9px;padding:14px}
+.tracker-card-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tracker-card h4{font:700 14px Manrope;margin:0;color:var(--deep)}
+.tracker-remove{border:0;background:#fff2f0;color:#a33d32;border-radius:6px;padding:6px 9px;font:700 10px "DM Sans";cursor:pointer}
+.tracker-card label{margin-top:10px}.tracker-deadline,.tracker-notes{font-size:11px;color:var(--muted);margin:8px 0}
+.tracker-privacy{font-size:10px;line-height:1.7;color:#77847b;margin:18px 0 0}
+@media(max-width:700px){.tracker-section{grid-template-columns:1fr;gap:16px;padding-top:52px;padding-bottom:52px}.tracker-intro h2{font-size:26px}}
+@media(max-width:480px){.tracker-fields{grid-template-columns:1fr;gap:0}}
