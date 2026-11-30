@@ -22,7 +22,7 @@
     <nav id="mainNav">
       <a href="#opportunities">Find scholarships</a>
       <a href="#how-it-works">How it works</a>
-      <a href="#guides">Application tips</a><a href="#statement-builder">Statement builder</a><a href="#document-checklist">Document checklist</a><a href="#application-tracker">Track applications</a>
+      <a href="#guides">Application tips</a><a href="#statement-builder">Statement builder</a><a href="#cv-builder">CV builder</a><a href="#document-checklist">Document checklist</a><a href="#application-tracker">Track applications</a>
       <a href="#student-account">Student account</a><a href="#membership">Membership</a><a class="nav-cta" href="#newsletter">Get alerts <span>→</span></a>
     </nav>
   </header>
@@ -202,6 +202,35 @@
       <div class="statement-actions"><button type="button" class="button button-green" id="copyStatement">Copy draft</button><button type="button" class="statement-secondary" id="clearStatement">Clear draft</button></div>
       <p class="statement-note">Review and rewrite this draft in your own voice. Check every claim, follow the exact prompt and word limit, and never include achievements or experiences that are not yours.</p>
       <p id="statementMessage" class="statement-message" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="cv-section section-wrap" id="cv-builder">
+  <div class="cv-intro"><span class="section-kicker">PRESENT YOUR EXPERIENCE</span><h2>Scholarship CV builder</h2><p>Organise your education, experience and skills into a clear CV draft. You can include school projects, volunteering and community activities—even if you have not had a formal job.</p><p class="statement-note">Your answers are processed in this page to create a draft. They are not sent to our server or saved by this tool. Do not enter sensitive information such as identity numbers or home addresses.</p></div>
+  <div class="cv-panel">
+    <form id="cvForm" class="cv-form">
+      <h3>Personal details</h3>
+      <label for="cvName">Full name</label><input id="cvName" maxlength="120" placeholder="Your full name" required>
+      <label for="cvEmail">Email address</label><input id="cvEmail" type="email" maxlength="160" placeholder="you@example.com">
+      <label for="cvPhone">Phone number (optional)</label><input id="cvPhone" type="tel" maxlength="40" placeholder="Your contact number">
+      <label for="cvLocation">City and country (optional)</label><input id="cvLocation" maxlength="100" placeholder="e.g. Ibadan, Nigeria">
+      <h3>Education</h3>
+      <label for="cvEducation">School, qualification and course</label><textarea id="cvEducation" rows="3" maxlength="1200" placeholder="School name, qualification, course and dates. Include expected graduation if still studying." required></textarea>
+      <h3>Experience and activities</h3>
+      <label for="cvExperience">Work, internship, projects or volunteering</label><textarea id="cvExperience" rows="4" maxlength="1800" placeholder="Describe what you did, your responsibilities and any real results. If you have no formal work experience, include relevant school or personal projects."></textarea>
+      <label for="cvSkills">Skills</label><textarea id="cvSkills" rows="3" maxlength="1000" placeholder="e.g. Research, communication, Microsoft Office, programming, teamwork"></textarea>
+      <label for="cvAchievements">Awards, achievements or leadership (optional)</label><textarea id="cvAchievements" rows="3" maxlength="1200" placeholder="List genuine awards, positions of responsibility or achievements."></textarea>
+      <label for="cvLanguages">Languages (optional)</label><input id="cvLanguages" maxlength="300" placeholder="Languages and your level of proficiency">
+      <label for="cvReferences">References (optional)</label><textarea id="cvReferences" rows="2" maxlength="800" placeholder="You may write: Available on request. Ask people before listing them as referees."></textarea>
+      <button class="button button-green" type="submit">Create my CV draft →</button>
+    </form>
+    <div id="cvOutputWrap" class="cv-output-wrap" hidden>
+      <div class="cv-output-head"><h3>Your CV draft</h3><span id="cvWordCount">0 words</span></div>
+      <textarea id="cvOutput" rows="22" aria-label="Editable CV draft"></textarea>
+      <div class="cv-actions"><button type="button" class="button button-green" id="copyCv">Copy CV</button><button type="button" class="statement-secondary" id="clearCv">Clear CV</button></div>
+      <p class="statement-note">Check all dates, names and claims. Tailor your CV to each scholarship's instructions and keep it within any page or word limit. Never invent qualifications or experience.</p>
+      <p id="cvMessage" class="statement-message" aria-live="polite"></p>
     </div>
   </div>
 </section>
