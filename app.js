@@ -340,8 +340,8 @@ renderDocumentChecklist();
   if(!form||!wrap)return;
   const get=id=>document.getElementById(id).value.trim();
   const output=document.getElementById("statementOutput"),counter=document.getElementById("statementWordCount"),message=document.getElementById("statementMessage");
-  function countWords(value){const clean=value.trim();return clean?clean.split(/\\s+/).length:0;}
-  function updateCount(){counter.textContent=countWords(output.value)+" words";}
+  function countWords(value){const clean=value.trim();return clean?clean.split(/\s+/).length:0;}
+  function updateCount(){const total=countWords(output.value);counter.textContent=total+" "+(total===1?"word":"words");}
   form.addEventListener("submit",event=>{
     event.preventDefault();
     const scholarship=get("statementScholarship"),course=get("statementCourse"),why=get("statementWhy"),background=get("statementBackground"),goals=get("statementGoals"),impact=get("statementImpact"),prompt=get("statementPrompt");
@@ -353,7 +353,7 @@ renderDocumentChecklist();
     paragraphs.push("Through this opportunity, I hope to develop my knowledge and skills in "+course+". "+goals);
     paragraphs.push(impact);
     if(prompt)paragraphs.push("Application prompt and instructions to address: "+prompt);
-    output.value=paragraphs.join("\\n\\n");
+    output.value=paragraphs.join("\n\n");
     wrap.hidden=false;message.textContent="Your first draft is ready. Edit it below to make the wording natural, specific and true to your experience.";updateCount();
     wrap.scrollIntoView({behavior:"smooth",block:"start"});
   });
