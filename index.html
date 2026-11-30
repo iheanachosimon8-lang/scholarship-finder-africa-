@@ -22,7 +22,7 @@
     <nav id="mainNav">
       <a href="#opportunities">Find scholarships</a>
       <a href="#how-it-works">How it works</a>
-      <a href="#guides">Application tips</a><a href="#document-checklist">Document checklist</a><a href="#application-tracker">Track applications</a>
+      <a href="#guides">Application tips</a><a href="#statement-builder">Statement builder</a><a href="#document-checklist">Document checklist</a><a href="#application-tracker">Track applications</a>
       <a href="#student-account">Student account</a><a href="#membership">Membership</a><a class="nav-cta" href="#newsletter">Get alerts <span>→</span></a>
     </nav>
   </header>
@@ -183,7 +183,30 @@
     </section>
 
 
-    <section class="tracker-section section-wrap" id="application-tracker">
+    <section class="statement-section section-wrap" id="statement-builder">
+  <div class="statement-intro"><span class="section-kicker">YOUR STORY, YOUR WORDS</span><h2>Personal statement builder</h2><p>Answer a few guided questions and create a first draft from your own ideas. Edit it carefully so it reflects your real experience and the scholarship's prompt.</p><p class="statement-note">Your answers are used in this page to create a draft. They are not sent to our server or saved by this tool. Avoid entering sensitive personal information.</p></div>
+  <div class="statement-panel">
+    <form id="statementForm" class="statement-form">
+      <label for="statementScholarship">Scholarship or programme name</label><input id="statementScholarship" maxlength="140" placeholder="Name of the scholarship">
+      <label for="statementCourse">What do you want to study?</label><input id="statementCourse" maxlength="160" placeholder="Course, subject or field">
+      <label for="statementWhy">Why do you want this scholarship and programme?</label><textarea id="statementWhy" rows="3" maxlength="1200" placeholder="Explain your genuine reasons and what interests you about the programme."></textarea>
+      <label for="statementBackground">What education, skills or experiences have prepared you?</label><textarea id="statementBackground" rows="4" maxlength="1600" placeholder="Mention relevant studies, projects, work, volunteering or responsibilities. Use real examples."></textarea>
+      <label for="statementGoals">What are your study and career goals?</label><textarea id="statementGoals" rows="3" maxlength="1200" placeholder="Describe what you hope to learn and the work you hope to do."></textarea>
+      <label for="statementImpact">How would you use what you learn to contribute to your community or field?</label><textarea id="statementImpact" rows="3" maxlength="1200" placeholder="Describe a realistic contribution you hope to make."></textarea>
+      <label for="statementPrompt">Special instructions or question from the scholarship (optional)</label><textarea id="statementPrompt" rows="2" maxlength="800" placeholder="Paste or summarise the actual prompt and word limit."></textarea>
+      <button class="button button-green" type="submit">Create my first draft →</button>
+    </form>
+    <div id="statementOutputWrap" class="statement-output-wrap" hidden>
+      <div class="statement-output-head"><h3>Your working draft</h3><span id="statementWordCount">0 words</span></div>
+      <textarea id="statementOutput" rows="16" aria-label="Editable personal statement draft"></textarea>
+      <div class="statement-actions"><button type="button" class="button button-green" id="copyStatement">Copy draft</button><button type="button" class="statement-secondary" id="clearStatement">Clear draft</button></div>
+      <p class="statement-note">Review and rewrite this draft in your own voice. Check every claim, follow the exact prompt and word limit, and never include achievements or experiences that are not yours.</p>
+      <p id="statementMessage" class="statement-message" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="tracker-section section-wrap" id="application-tracker">
       <div class="tracker-intro"><span class="section-kicker">YOUR APPLICATION JOURNEY</span><h2>Track your scholarship applications</h2><p>Add each opportunity and update its progress as you move forward. This free tracker saves entries only in this browser on this device.</p></div>
       <div class="tracker-panel">
         <form id="trackerForm" class="tracker-form">
