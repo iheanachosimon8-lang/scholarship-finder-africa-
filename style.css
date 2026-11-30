@@ -148,3 +148,21 @@
 .statement-secondary{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--deep);padding:11px 15px;font:700 12px "DM Sans"}
 .statement-message{font-size:11px;color:var(--green);line-height:1.6}
 @media(max-width:700px){.statement-section{grid-template-columns:1fr;gap:16px;padding:50px 0}.statement-intro h2{font-size:26px}}
+
+/* Scholarship CV builder */
+.cv-section{padding:65px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.cv-intro h2{font:800 30px Manrope;line-height:1.2;margin:9px 0 12px}
+.cv-intro p{font-size:13px;line-height:1.8;color:var(--muted)}
+.cv-panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;box-shadow:var(--shadow)}
+.cv-form h3{font:800 16px Manrope;color:var(--deep);margin:23px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cv-form h3:first-child{margin-top:0}
+.cv-form label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}
+.cv-form input,.cv-form textarea,.cv-output-wrap textarea{width:100%;border:1px solid #d9e3da;border-radius:7px;padding:11px;background:#fff;color:var(--ink);font:13px "DM Sans";line-height:1.6}
+.cv-form textarea,.cv-output-wrap textarea{resize:vertical}
+.cv-form>.button{width:100%;margin-top:18px}
+.cv-output-wrap{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.cv-output-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cv-output-head h3{font-size:17px;margin:0}.cv-output-head span{font-size:11px;color:var(--muted)}
+.cv-output-wrap textarea{margin-top:12px;min-height:320px}
+.cv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:700px){.cv-section{grid-template-columns:1fr;gap:16px;padding:50px 0}.cv-intro h2{font-size:26px}}
