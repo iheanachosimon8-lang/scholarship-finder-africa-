@@ -334,6 +334,40 @@ document.getElementById("checklistPrint").addEventListener("click",()=>window.pr
 renderDocumentChecklist();
 
  
+// Personal statement builder: creates an editable draft in the browser only.
+(function initStatementBuilder(){
+  const form=document.getElementById("statementForm"),wrap=document.getElementById("statementOutputWrap");
+  if(!form||!wrap)return;
+  const get=id=>document.getElementById(id).value.trim();
+  const output=document.getElementById("statementOutput"),counter=document.getElementById("statementWordCount"),message=document.getElementById("statementMessage");
+  function countWords(value){const clean=value.trim();return clean?clean.split(/\\s+/).length:0;}
+  function updateCount(){counter.textContent=countWords(output.value)+" words";}
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const scholarship=get("statementScholarship"),course=get("statementCourse"),why=get("statementWhy"),background=get("statementBackground"),goals=get("statementGoals"),impact=get("statementImpact"),prompt=get("statementPrompt");
+    if(!course||!why||!background||!goals||!impact){message.textContent="Please complete the study field and all four main questions before creating your draft.";wrap.hidden=false;return;}
+    const paragraphs=[];
+    paragraphs.push("I am applying for "+(scholarship||"this scholarship")+" to pursue my interest in "+course+".");
+    paragraphs.push(why);
+    paragraphs.push(background);
+    paragraphs.push("Through this opportunity, I hope to develop my knowledge and skills in "+course+". "+goals);
+    paragraphs.push(impact);
+    if(prompt)paragraphs.push("Application prompt and instructions to address: "+prompt);
+    output.value=paragraphs.join("\\n\\n");
+    wrap.hidden=false;message.textContent="Your first draft is ready. Edit it below to make the wording natural, specific and true to your experience.";updateCount();
+    wrap.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  output.addEventListener("input",updateCount);
+  document.getElementById("copyStatement").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(output.value);message.textContent="Draft copied. You can paste it into your own document."; }
+    catch(error){output.select();message.textContent="Select the highlighted text and copy it using your browser's Copy option.";}
+  });
+  document.getElementById("clearStatement").addEventListener("click",()=>{
+    if(!confirm("Clear this draft and the answers in the form?"))return;
+    form.reset();output.value="";wrap.hidden=true;message.textContent="";updateCount();
+  });
+})();
+
 // Free application tracker with local deadline reminders.
 (function initApplicationTracker(){
   const form=document.getElementById("trackerForm"),list=document.getElementById("trackerList");
