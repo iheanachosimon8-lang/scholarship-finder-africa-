@@ -332,3 +332,44 @@ document.getElementById("checklistReset").addEventListener("click",()=>{
 });
 document.getElementById("checklistPrint").addEventListener("click",()=>window.print());
 renderDocumentChecklist();
+
+ 
+// Free application progress tracker; saved only in this browser.
+(function initApplicationTracker(){
+  const form=document.getElementById("trackerForm"),list=document.getElementById("trackerList");
+  if(!form||!list)return;
+  const key="sfa_application_tracker_v1";
+  const nameInput=document.getElementById("trackerName"),deadlineInput=document.getElementById("trackerDeadline");
+  const stageInput=document.getElementById("trackerStage"),notesInput=document.getElementById("trackerNotes");
+  const count=document.getElementById("trackerCount");
+  const stages=["Not started","Preparing documents","Application submitted","Awaiting response","Successful","Unsuccessful"];
+  let entries=[];
+  try{entries=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(entries))entries=[];}catch(error){entries=[];}
+  function save(){try{localStorage.setItem(key,JSON.stringify(entries));}catch(error){alert("Your browser could not save the tracker. Check available device storage.");}}
+  function render(){
+    list.replaceChildren();count.textContent=entries.length+" application"+(entries.length===1?"":"s");
+    if(!entries.length){const p=document.createElement("p");p.className="tracker-empty";p.textContent="No applications added yet. Add your first scholarship above.";list.append(p);return;}
+    entries.forEach(entry=>{
+      const card=document.createElement("article");card.className="tracker-card";
+      const heading=document.createElement("div");heading.className="tracker-card-heading";
+      const title=document.createElement("h4");title.textContent=entry.name;heading.append(title);
+      const remove=document.createElement("button");remove.type="button";remove.className="tracker-remove";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+entry.name);
+      remove.addEventListener("click",()=>{if(!confirm("Remove this application from your tracker?"))return;entries=entries.filter(item=>item.id!==entry.id);save();render();});
+      heading.append(remove);card.append(heading);
+      if(entry.deadline){const date=document.createElement("p");date.className="tracker-deadline";date.textContent="Deadline: "+new Date(entry.deadline+"T00:00:00").toLocaleDateString();card.append(date);}
+      const stageLabel=document.createElement("label");stageLabel.textContent="Progress status";stageLabel.htmlFor="stage-"+entry.id;card.append(stageLabel);
+      const select=document.createElement("select");select.id="stage-"+entry.id;select.className="tracker-stage";
+      stages.forEach(stage=>{const option=document.createElement("option");option.value=stage;option.textContent=stage;select.append(option);});
+      select.value=stages.includes(entry.stage)?entry.stage:stages[0];
+      select.addEventListener("change",()=>{entry.stage=select.value;save();});card.append(select);
+      if(entry.notes){const notes=document.createElement("p");notes.className="tracker-notes";notes.textContent=entry.notes;card.append(notes);}
+      list.append(card);
+    });
+  }
+  form.addEventListener("submit",event=>{
+    event.preventDefault();const name=nameInput.value.trim();if(!name)return;
+    entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,deadline:deadlineInput.value,stage:stageInput.value,notes:notesInput.value.trim()});
+    save();form.reset();render();
+  });
+  render();
+})();
