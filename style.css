@@ -112,3 +112,20 @@
 .tracker-alert-button{border:1px solid #cbdccd;border-radius:7px;background:#f2f8f2;color:var(--green);padding:9px 12px;font:700 11px "DM Sans";cursor:pointer}
 #notificationStatus{font-size:10px;color:var(--muted);line-height:1.5}
 .tracker-card-due{border-color:#e8d39b;background:#fffdf7}
+
+/* Scholarship application guide */
+.guide-quick-links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.guide-quick-links a{font-size:11px;font-weight:800;color:var(--green);text-decoration:none;background:#eff6ef;border-radius:7px;padding:10px 12px}
+.guide-disclaimer{font-size:10px!important;background:#fff8e8;border-radius:8px;padding:12px;color:#79652f!important}
+.guide-accordion{display:grid;gap:10px}
+.guide-accordion details{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.guide-accordion summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px;font-size:12px;font-weight:800;color:var(--deep);cursor:pointer}
+.guide-accordion summary::-webkit-details-marker{display:none}
+.guide-accordion summary:after{content:"＋";margin-left:auto;color:var(--green);font-size:18px}
+.guide-accordion details[open] summary:after{content:"−"}
+.guide-accordion summary span{color:#a9822d;font-weight:800}
+.guide-detail{padding:0 17px 16px 46px}
+.guide-detail p,.guide-detail li{font-size:11px;line-height:1.75;color:var(--muted)}
+.guide-detail ul,.guide-detail ol{padding-left:18px}
+.guide-detail a{color:var(--green);font-weight:800}
+@media(max-width:700px){.guide-section{grid-template-columns:1fr;gap:22px}.guide-detail{padding-left:17px}}
