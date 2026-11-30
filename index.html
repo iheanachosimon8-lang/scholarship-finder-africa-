@@ -179,12 +179,15 @@
         <form id="trackerForm" class="tracker-form">
           <label for="trackerName">Scholarship or programme name</label><input id="trackerName" maxlength="120" placeholder="e.g. Commonwealth Shared Scholarship" required>
           <div class="tracker-fields"><div><label for="trackerDeadline">Application deadline (optional)</label><input id="trackerDeadline" type="date"></div><div><label for="trackerStage">Current progress</label><select id="trackerStage"><option>Not started</option><option>Preparing documents</option><option>Application submitted</option><option>Awaiting response</option><option>Successful</option><option>Unsuccessful</option></select></div></div>
+          <label for="trackerReminder">Deadline reminder</label><select id="trackerReminder"><option value="7">7 days before</option><option value="14">14 days before</option><option value="3">3 days before</option><option value="1">1 day before</option><option value="0">On the deadline</option><option value="-1">No reminder</option></select>
           <label for="trackerNotes">Notes (optional)</label><textarea id="trackerNotes" rows="2" maxlength="500" placeholder="Add a reminder or next step"></textarea>
           <button class="button button-green" type="submit">Add to my tracker →</button>
         </form>
         <div class="tracker-list-head"><h3>My applications</h3><span id="trackerCount">0 applications</span></div>
+        <div id="trackerAlerts" class="tracker-alerts" aria-live="polite"></div>
+        <div class="tracker-notification-tools"><button type="button" class="tracker-alert-button" id="enableDeadlineAlerts">Enable browser alerts</button><span id="notificationStatus">In-page deadline reminders are active when you visit this tracker.</span></div>
         <div id="trackerList" class="tracker-list" aria-live="polite"></div>
-        <p class="tracker-privacy">Entries are stored in this browser, not on our server, and may not appear on another device. Do not enter passwords or sensitive documents. Confirm deadlines with the official provider.</p>
+        <p class="tracker-privacy">Entries and reminder settings are stored in this browser, not on our server. In-page reminders appear when you visit this tracker; browser alerts are not guaranteed while the site is closed. Do not enter passwords or sensitive documents. Confirm deadlines with the official provider.</p>
       </div>
     </section>
     <section class="membership-section section-wrap" id="membership">
